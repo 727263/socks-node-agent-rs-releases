@@ -201,7 +201,7 @@ uninstall_node() {
   for f in legacy.path xray.before-rust xray-rs.conf.saved rolled-back migration.failed; do
     remove_files "$home/$f" "$data/$f"
   done
-  remove_files "$data"/{disabled.service,upgrade.lock,settings.json,SHARED_SOCKS.txt,firewall-ips,v2-config.backup,v2-config.previous}
+  remove_files "$data"/{disabled.service,upgrade.lock,settings.json,SHARED_SOCKS.txt,firewall-ips,v2-config.backup,v2-config.previous,tls.crt,tls.key}
   remove_empty "$home/bin" "$data" "$home"
   echo '已清除 S5 Rust 节点程序、配置、账号和数据库。旧 Python 节点和外部内核程序保留。'
 }
