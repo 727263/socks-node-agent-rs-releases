@@ -3,7 +3,7 @@
 set -euo pipefail
 
 main() {
-  local version='2.1.2' repo='727263/socks-node-agent-rs-releases'
+  local version='2.1.3' repo='727263/socks-node-agent-rs-releases'
   local arch expected pkg verify=0 cmd
   case "${1:-}" in
     --help|-h)
@@ -20,7 +20,7 @@ main() {
     command -v systemctl >/dev/null || { echo "需要 systemd 服务管理器" >&2; exit 1; }
   fi
   case "$(uname -m)" in
-    x86_64) arch=x86_64; expected='16dddedfed32a2caf6912e09922ed318e2f7f374abba3a5c85d68752e47e131e' ;;
+    x86_64) arch=x86_64; expected='fc4f9bb27b7ddf95e2671cd39cd7343bd01c182ee67e87304ddcc0595f6dcc6c' ;;
     *) echo "本版本仅支持 Linux AMD64（x86_64），已停止安装" >&2; exit 1 ;;
   esac
   for cmd in curl tar gzip sha256sum mktemp; do
